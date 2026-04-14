@@ -1,0 +1,321 @@
+🐳 Ex 5.2 – Deploy HTML Webpage using Docker (All Steps)
+🔹 Step 1: Create Folder
+👉 Create a folder on Desktop:
+docker-webpage
+________________________________________
+🔹 Step 2: Create HTML File
+Open Notepad → paste:
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hello, World!</title>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+</body>
+</html>
+👉 Save as:
+index.html
+📍 Inside docker-webpage
+________________________________________
+🔹 Step 3: Create Dockerfile
+Open Notepad → paste:
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+👉 Save as:
+Dockerfile
+⚠️ Important:
+•	No .txt 
+•	Use Save as type → All Files 
+•	If needed rename Dockerfile.txt → Dockerfile 
+________________________________________
+🔹 Step 4: Open CMD in Folder
+👉 Go to folder → type cmd in address bar → Enter
+________________________________________
+🔹 Step 5: Check Files
+dir
+👉 Output must show:
+Dockerfile
+index.html
+________________________________________
+🔹 Step 6: Build Image
+docker build -t my-html-app .
+👉 Result:
+•	Image created successfully 
+________________________________________
+🔹 Step 7: Run Container
+docker run -d -p 8080:80 my-html-app
+👉 Result:
+•	Container ID displayed 
+________________________________________
+🔹 Step 8: Check Running Container
+docker ps
+👉 Shows:
+•	IMAGE → my-html-app 
+•	PORT → 8080→80 
+________________________________________
+🔹 Step 9: Open Browser 🌐
+👉 Go to:
+http://localhost:8080
+🎉 Output:
+Hello, World!
+________________________________________
+🔹 Step 10: Stop Container (Optional)
+docker ps
+docker stop <container_id>
+👉 Example:
+docker stop f09a393a77ff
+________________________________________
+🔹 Step 11: Remove Container
+docker rm <container_id>
+ 
+
+🐳 EXPERIMENT: Alpine + Nano Docker (FINAL EASY STEPS)
+________________________________________
+🔹 STEP 1: Create Folder
+👉 Open CMD and run:
+mkdir alpine-nano
+cd alpine-nano
+________________________________________
+🔹 STEP 2: Create Dockerfile
+👉 Inside this folder, create a file named:
+Dockerfile
+👉 Add this content:
+FROM alpine:latest
+RUN apk add --no-cache nano
+CMD ["/bin/sh"]
+________________________________________
+⚠️ IMPORTANT CHECK
+Run:
+dir
+👉 You MUST see:
+Dockerfile
+❌ NOT Dockerfile.txt
+❌ NOT Dockerfiles
+________________________________________
+🔹 STEP 3: Build Image
+docker build -t alpine-nano .
+👉 Wait for:
+✔ "Successfully built" message
+________________________________________
+🔹 STEP 4: Run Container
+docker run -it --name nano-container alpine-nano
+👉 You will enter:
+/ #
+________________________________________
+🔹 STEP 5: Check Nano
+nano --version
+________________________________________
+🔹 STEP 6: Create File
+nano testfile.txt
+👉 Type:
+hello docker
+________________________________________
+🔹 STEP 7: Save File
+Inside nano:
+CTRL + X → Y → Enter
+________________________________________
+🔹 STEP 8: Check File
+cat testfile.txt
+________________________________________
+🔹 STEP 9: Exit Container
+exit
+________________________________________
+🔹 STEP 10: (Optional Cleanup)
+docker rm nano-container
+docker rmi alpine-nano
+🐳 MySQL in Docker – Final Execution Summary
+________________________________________
+✅ 1. Pull MySQL Image
+docker pull mysql:latest
+👉 Downloads MySQL database server image from Docker Hub
+✔ Result: Image successfully downloaded
+________________________________________
+✅ 2. Check Images
+docker images
+👉 Shows all available Docker images:
+•	alpine-nano 
+•	my-html-app 
+•	mysql 
+•	nginx 
+•	ubuntu 
+________________________________________
+✅ 3. Run MySQL Container
+docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=root -d mysql:latest
+👉 Starts MySQL server inside container
+✔ Meaning:
+•	--name → container name 
+•	-e MYSQL_ROOT_PASSWORD=root → sets password 
+•	-d → runs in background 
+________________________________________
+✅ 4. Check Running Containers
+docker ps
+👉 Shows running containers:
+•	mysql-container (running ✔) 
+•	others also running 
+________________________________________
+✅ 5. Enter MySQL Shell
+docker exec -it mysql-container mysql -uroot -proot
+👉 You entered MySQL CLI inside container
+✔ Now you are inside database system
+________________________________________
+✅ 6. SQL Operations Performed
+🔹 Show databases
+SHOW DATABASES;
+🔹 Create database
+CREATE DATABASE student_db;
+🔹 Use database
+USE student_db;
+🔹 Create table
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT
+);
+🔹 Insert data
+INSERT INTO students (name, age) VALUES ('John Doe', 22);
+🔹 Retrieve data
+SELECT * FROM students;
+✔ Output:
+id	name	age
+1	John Doe	22
+________________________________________
+✅ 7. Exit MySQL
+exit;
+👉 You left MySQL shell and returned to CMD
+________________________________________
+✅ 8. Stop Container
+docker stop mysql-container
+________________________________________
+✅ 9. Remove Container
+docker rm mysql-container
+________________________________________
+✅ 10. Remove Image
+docker rmi mysql:latest
+________________________________________
+🎯 FINAL RESULT
+✔ MySQL container created successfully
+✔ Database created and tested
+✔ Table created
+✔ Data inserted and retrieved
+✔ Container stopped and cleaned
+________________________________________
+🧠 SIMPLE UNDERSTANDING
+👉 Docker = platform
+👉 MySQL image = database software
+👉 Container = running MySQL system
+👉 SQL queries = operations inside database
+🐳 DOCKER + MYSQL + PHPMYADMIN (FINAL STEP-BY-STEP)
+________________________________________
+🔹 STEP 1: Create Network (only once)
+docker network create mynetwork
+________________________________________
+🔹 STEP 2: Run MySQL Container
+docker run --name mysql-container --network mynetwork -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=mydb -d mysql:latest
+________________________________________
+🔹 STEP 3: Run phpMyAdmin (IMPORTANT PORT FIX)
+👉 Since 8080 is already used, use 8081
+docker run --name phpmyadmin-container --network mynetwork -d -e PMA_HOST=mysql-container -p 8081:80 phpmyadmin/phpmyadmin
+________________________________________
+🔹 STEP 4: Check Running Containers
+docker ps
+________________________________________
+🔹 STEP 5: Open phpMyAdmin
+👉 Browser:
+http://localhost:8081
+________________________________________
+🔹 STEP 6: Login Details
+Username: root
+Password: root
+________________________________________
+🔹 STEP 7: Open Database
+Inside phpMyAdmin:
+•	Click mydb (left panel) 
+OR go to SQL tab
+________________________________________
+🔹 STEP 8: Create Table
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT
+);
+________________________________________
+🔹 STEP 9: Insert Data
+INSERT INTO students (name, age)
+VALUES ('Alice', 21), ('Bob', 22);
+________________________________________
+🔹 STEP 10: View Data
+SELECT * FROM students;
+________________________________________
+🔹 STEP 11: Stop Containers
+docker stop mysql-container phpmyadmin-container
+________________________________________
+🔹 STEP 12: Remove Containers
+docker rm mysql-container phpmyadmin-container
+________________________________________
+🔹 STEP 13: Remove Network (optional)
+docker network rm mynetwork
+
+
+
+Basic Docker Commands
+1. Check Docker Version
+docker --version
+#Displays installed Docker version
+
+2. Check Docker Info
+docker info
+#Shows system-wide Docker information
+
+3. Pull an Image from Docker Hub
+docker pull ubuntu
+#Downloads the Ubuntu image
+
+4. List Docker Images
+docker images
+#Displays all downloaded images
+
+5. Run a Container
+docker run -it ubuntu
+#Runs a container interactively
+
+6. List Running Containers
+docker ps
+Shows active containers
+
+7. List All Containers
+docker ps –a
+#Shows all containers (running + stopped)
+
+8. Stop a Container
+docker stop <container_id>
+
+9. Start a Container
+docker start <container_id>
+
+10. Remove a Container
+docker rm <container_id>
+
+11. Remove an Image
+docker rmi <image_id>
+
+12. Build an Image from Dockerfile
+docker build -t my-image .
+#Creates an image from a Dockerfile
+
+13. Run Container in Background
+docker run -d nginx
+#Runs container in detached mode
+
+14. View Container Logs
+docker logs <container_id>
+
+Sample Execution
+docker pull nginx
+docker run -d nginx
+docker ps
+docker stop <container_id>
+docker rm <container_id>
+
+
